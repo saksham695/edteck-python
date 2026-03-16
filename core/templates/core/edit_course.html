@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Edit {{ course.title }}</h2>
+<div class="card">
+  <h3>Add Module</h3>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="action" value="add_module" />
+    {{ module_form.as_p }}
+    <button type="submit">Add Module</button>
+  </form>
+</div>
+{% for module in modules %}
+<div class="card">
+  <h3>{{ module.title }}</h3>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="action" value="add_lecture" />
+    <input type="hidden" name="module_id" value="{{ module.id }}" />
+    {{ lecture_form.as_p }}
+    <button>Add Lecture</button>
+  </form>
+  {% for lecture in module.lectures.all %}
+  <div>
+    <strong>{{ lecture.title }}</strong>
+    <form method="post">{% csrf_token %}
+      <input type="hidden" name="action" value="add_assignment" />
+      <input type="hidden" name="lecture_id" value="{{ lecture.id }}" />
+      {{ assignment_form.as_p }}
+      <button>Save MCQ</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="action" value="submit" />
+  <button type="submit">Submit for Approval</button>
+</form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LearnHub</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+<nav>
+  <a href="{% url 'dashboard' %}">Dashboard</a>
+  {% if user.is_authenticated and user.role == 'mentee' %}<a href="{% url 'course_list' %}">Browse Courses</a>{% endif %}
+  {% if user.is_authenticated %}<a href="{% url 'logout' %}">Logout</a>{% endif %}
+</nav>
+<div class="container">
+  {% if messages %}
+    {% for message in messages %}<div class="card">{{ message }}</div>{% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

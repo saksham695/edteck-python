@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{{ course.title }}</h2>
+{% for module in modules %}
+<div class="card">
+  <h3>{{ module.title }}</h3>
+  {% for lecture in module.lectures.all %}
+  <div>
+    {{ lecture.title }} - <a href="{{ lecture.video_url }}" target="_blank">Video</a>
+    {% if lecture.id in completed %}✅{% else %}
+    <form method="post" style="display:inline;">{% csrf_token %}
+      <input type="hidden" name="lecture_id" value="{{ lecture.id }}" />
+      <button>Mark Complete</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

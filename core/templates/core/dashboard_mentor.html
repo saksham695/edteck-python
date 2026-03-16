@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Mentor Dashboard</h2>
+<a href="{% url 'create_course' %}"><button>Create Course</button></a>
+{% for course in courses %}
+<div class="card">
+  <h3>{{ course.title }}</h3>
+  <p>Status: {{ course.get_status_display }} | Modules: {{ course.module_count }}</p>
+  <a href="{% url 'edit_course' course.id %}">Edit</a>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Mentee Dashboard</h2>
+<div class="card"><a href="{% url 'course_list' %}">Browse approved courses</a></div>
+{% for item in progress %}
+<div class="card">{{ item.course.title }} - Progress: {{ item.percentage }}%</div>
+{% empty %}<div class="card">No enrollments yet.</div>{% endfor %}
+{% endblock %}
