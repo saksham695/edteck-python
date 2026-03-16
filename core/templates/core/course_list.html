@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Browse Courses</h2>
+<div class="card">
+  <form method="get" class="grid">
+    <input name="q" placeholder="Search" value="{{ request.GET.q }}" />
+    <input name="subject" placeholder="Subject" value="{{ request.GET.subject }}" />
+    <select name="difficulty"><option value="">Any Difficulty</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+    <input name="mentor" placeholder="Mentor" value="{{ request.GET.mentor }}" />
+    <input name="rating" type="number" min="0" max="5" step="0.1" placeholder="Min rating" value="{{ request.GET.rating }}" />
+    <button type="submit">Filter</button>
+  </form>
+</div>
+{% for course in courses %}
+<div class="card">
+  <h3>{{ course.title }}</h3>
+  <p>{{ course.subject }} • {{ course.get_difficulty_display }} • ⭐ {{ course.average_rating|floatformat:1 }}</p>
+  <a href="{% url 'course_detail' course.id %}">View</a>
+  <a href="{% url 'enroll_course' course.id %}"><button>Enroll</button></a>
+</div>
+{% empty %}<div class="card">No matching courses.</div>{% endfor %}
+{% endblock %}

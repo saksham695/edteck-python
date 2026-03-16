@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>LearnHub Login</h2>
+  <form method="post">{% csrf_token %}
+    <label>Email</label><input name="username" type="email" required />
+    <label>Password</label><input name="password" type="password" required />
+    <button type="submit">Login</button>
+  </form>
+  <p>Demo Credentials:</p>
+  <ul>
+    <li>admin@learnhub.com / admin123</li>
+    <li>priya@learnhub.com / mentor123</li>
+    <li>arjun@learnhub.com / mentee123</li>
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+{% for course in pending %}
+<div class="card">
+  <h3>{{ course.title }}</h3><p>{{ course.subject }} • {{ course.get_difficulty_display }}</p>
+  <a href="{% url 'review_course' course.id 'approve' %}"><button>Approve</button></a>
+  <a href="{% url 'review_course' course.id 'reject' %}"><button>Reject</button></a>
+</div>
+{% empty %}<div class="card">No pending courses.</div>{% endfor %}
+{% endblock %}
